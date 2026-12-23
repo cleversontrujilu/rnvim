@@ -89,7 +89,10 @@ func TestBrowseAndEdit(t *testing.T) {
 	if c := run(m, key("enter")).(browser).choice; c == nil || c.Path != "/etc/app.conf" || c.Dir {
 		t.Errorf("escolha: %+v", c)
 	}
-	if c := run(m, key("E")).(browser).choice; c == nil || c.Path != "/etc" || !c.Dir {
+	if c := run(m, key("a")).(browser).choice; c == nil || c.Path != "/etc" || !c.Dir {
+		t.Errorf("escolha: %+v", c)
+	}
+	if c := run(start(t), key("e")).(browser).choice; c == nil || c.Path != "/etc" || !c.Dir {
 		t.Errorf("escolha: %+v", c)
 	}
 	up := run(m, key("h")).(browser)
@@ -121,6 +124,13 @@ func TestViewFitsTerminal(t *testing.T) {
 		m = run(m, tea.WindowSizeMsg{Width: s[0], Height: s[1]}).(browser)
 		if w, h := lipgloss.Size(m.View()); w > s[0] || h > s[1] {
 			t.Errorf("tela %v renderizou %dx%d", s, w, h)
+		}
+		if s[0] >= 80 {
+			for _, want := range []string{"← voltar", "e abrir pasta da direita", "a abrir pasta aberta", "q sair"} {
+				if !strings.Contains(plain(m.View()), want) {
+					t.Errorf("tela %v sem %q no rodapé", s, want)
+				}
+			}
 		}
 	}
 }

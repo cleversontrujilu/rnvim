@@ -299,9 +299,9 @@ func (m browser) updateBrowse(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 			m.choice = &Choice{Path: path.Join(m.dir, e.Name), Dir: true}
 			return m, tea.Quit
 		}
-		m.status = "selecione uma pasta, ou use E para abrir a pasta atual"
+		m.status = "selecione uma pasta, ou use a para abrir a pasta aberta"
 		return m, nil
-	case "E":
+	case "a":
 		if m.loading {
 			return m, nil
 		}
@@ -410,7 +410,7 @@ func (m browser) updatePlaces(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 	return m, nil
 }
 
-func (m browser) bodyHeight() int { return max(1, m.height-5) }
+func (m browser) bodyHeight() int { return max(1, m.height-6) }
 
 func (m browser) View() string {
 	if m.width < 30 || m.height < 8 {
@@ -474,9 +474,13 @@ func (m browser) View() string {
 	case m.filter != "":
 		line = dimStyle.Render(" filtro: " + safe(m.filter) + " (esc limpa)")
 	}
-	keys := help("enter", "abrir/editar", "e", "editar pasta", "E", "editar esta", "/", "filtrar", ":", "ir para",
-		".", "ocultos", "f", "favoritar", "tab", "atalhos", "q", "sair")
-	return head + "\n" + body + "\n" + fit(line, m.width) + "\n" + fit(keys, m.width)
+	target := "abrir pasta da direita"
+	if rightW == 0 {
+		target = "abrir selecionada" // terminal estreito: não há painel à direita
+	}
+	keys := help("enter", "entrar/editar", "←", "voltar", "e", target, "a", "abrir pasta aberta")
+	more := help("/", "filtrar", ":", "ir para", ".", "ocultos", "f", "favoritar", "tab", "atalhos", "q", "sair")
+	return strings.Join([]string{head, body, fit(line, m.width), fit(keys, m.width), fit(more, m.width)}, "\n")
 }
 
 func row(name, detail string, w int, selected bool) string {

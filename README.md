@@ -71,7 +71,7 @@ rnvim clean                        # desmonta sobras de uma sessão que caiu
 ```
 
 1. Escolha a conexão. Se o servidor usar senha, o próprio `ssh` a pede, uma vez.
-2. Navegue e abra um arquivo com `Enter`, ou uma pasta inteira com `e`.
+2. Navegue e abra um arquivo com `Enter`, ou uma pasta inteira com `e` (a da direita) ou `a` (a aberta).
 3. Edite e salve: cada `:w` grava no servidor.
 4. Saia do Neovim. A pasta é desmontada e você volta ao navegador; `q` encerra a conexão.
 
@@ -82,7 +82,8 @@ rnvim clean                        # desmonta sobras de uma sessão que caiu
 | `↑` `↓` ou `k` `j` | mover |
 | `Enter` | entrar na pasta ou editar o arquivo |
 | `←`, `h` ou `Backspace` | voltar uma pasta |
-| `e` / `E` | editar a pasta selecionada / a pasta atual |
+| `e` | abrir no Neovim a pasta da direita (a selecionada) |
+| `a` | abrir no Neovim a pasta aberta (a atual) |
 | `/` | filtrar |
 | `:` | ir para um caminho |
 | `~` | ir para a home |
