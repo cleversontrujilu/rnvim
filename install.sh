@@ -15,6 +15,7 @@ REF="${RNVIM_REF:-main}"
 NVIM_MIN=0.11.2 # exigido pelo LazyVim
 NVIM_VERSION=0.11.6
 GO_VERSION=1.27.5
+PLUGIN_TIMEOUT="${RNVIM_PLUGIN_TIMEOUT:-180}" # segundos, por passada
 BIN_DIR="$HOME/.local/bin"
 TOOLS_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/rnvim-tools"
 CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
@@ -206,7 +207,8 @@ install_config() {
   local i
   for i in 1 2; do
     cp "$src/config/nvim/lazy-lock.json" "$dest/lazy-lock.json"
-    NVIM_APPNAME=rnvim "$nvim" --headless "+Lazy! restore" +qa </dev/null >"$tmp/lazy.$i.log" 2>&1 ||
+    # O Neovim headless já ficou preso em testes: o limite evita travar a instalação.
+    NVIM_APPNAME=rnvim timeout -k 5 "$PLUGIN_TIMEOUT" "$nvim" --headless "+Lazy! restore" +qa </dev/null >"$tmp/lazy.$i.log" 2>&1 ||
       warn "os plugins não terminaram de instalar; o Neovim tenta de novo na primeira abertura"
   done
 }
