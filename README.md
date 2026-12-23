@@ -121,4 +121,4 @@ go test ./...
 go build -o rnvim .
 ```
 
-Uma tag `v*` publica os binários de x86_64 e arm64 nas releases do GitHub.
+Uma tag `major.minor.patch` (ex.: `0.1.1`) publica os binários de x86_64 e arm64 nas releases do GitHub.
